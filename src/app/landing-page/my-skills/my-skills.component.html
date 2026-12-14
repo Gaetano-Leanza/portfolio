@@ -1,20 +1,18 @@
 <section class="my-skills">
   <h1 class="headline">{{ "mySkills" | translate }}</h1>
-  <div class="wrapper">
-
+ 
     <div class="content">
+
       <section class="my-skills">
         <div class="wrapper">
-      
-            <div class="skills-grid">
-              @for (skill of skills; track skill.name) {
-                <div class="skill-item">
-                  <img [src]="skill.icon" [alt]="skill.name" />
-                  <span>{{ skill.name }}</span>
-                </div>
-              }
-            </div>
-       
+          <div class="skills-grid">
+            @for (skill of skills; track skill.name) {
+              <div class="skill-item">
+                <img [src]="skill.icon" [alt]="skill.name" />
+                <span>{{ skill.name }}</span>
+              </div>
+            }
+          </div>
         </div>
 
         <div class="button">
@@ -25,9 +23,9 @@
           />
         </div>
       </section>
-    </div>
 
-  </div>
+    </div>
+  
 
   <div class="button">
     <img

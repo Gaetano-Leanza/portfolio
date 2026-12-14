@@ -20,36 +20,40 @@ export class MySkillsComponent implements OnInit {
 
   skills: Skill[] = [
     // Frontend
-    { name: 'Angular', icon: '/img/icons/Icon-Angular.svg' },
-    { name: 'TypeScript', icon: '/img/icons/Icon-Typescript.svg' },
-    { name: 'JavaScript', icon: '/img/icons/Icon-Javasript.svg' },
+
     { name: 'HTML', icon: '/img/icons/Icon-HTML.svg' },
     { name: 'CSS', icon: '/img/icons/Icon-CSS.svg' },
+    { name: 'JavaScript', icon: '/img/icons/Icon-Javasript.svg' },
+    { name: 'Angular', icon: '/img/icons/Icon-Angular.svg' },
+    { name: 'TypeScript', icon: '/img/icons/Icon-Typescript.svg' },
+    { name: 'Firebase', icon: '/img/icons/Icon-Firebase.svg' },
+    { name: 'SCSS', icon: '/img/icons/Icon-SCSS.svg' },
+    { name: 'Git', icon: '/img/icons/Icon-GIT.svg' },
+    { name: 'Scrum', icon: '/img/icons/Icon-Scrum.svg' },
+    { name: 'REST-API', icon: '/img/icons/Icon-Api.svg' },
+
     { name: 'Material Design', icon: '/img/icons/Icon-Material-Design.svg' },
     { name: 'RxJS', icon: '/img/icons/Icon-RxJs.svg' },
-  
 
     // Backend & Datenbanken
     { name: 'Python', icon: '/img/icons/Icon-Python.svg' },
     { name: 'Django', icon: '/img/icons/Icon-Django.svg' },
     { name: 'DRF', icon: '/img/icons/Icon-DRF.svg' },
     { name: 'Flask', icon: '/img/icons/Icon-Flask.svg' },
-    { name: 'REST-API', icon: '/img/icons/Icon-Api.svg' },
+
     { name: 'PostgreSQL', icon: '/img/icons/Icon-PostgreSQL.svg' },
     { name: 'SQL', icon: '/img/icons/Icon-SQL.svg' },
     { name: 'Redis', icon: '/img/icons/Icon-Redis.svg' },
-    { name: 'Firebase', icon: '/img/icons/Icon-Firebase.svg' },
 
     // DevOps, Tools & Methodik
     { name: 'Docker', icon: '/img/icons/Icon-Docker.svg' },
-    { name: 'Git', icon: '/img/icons/Icon-GIT.svg' },
+
     { name: 'Linux', icon: '/img/icons/Icon-Linux.svg' },
     { name: 'Shell Scripting', icon: '/img/icons/Icon-Shell-Scripting.svg' },
     { name: 'Cloud', icon: '/img/icons/Icon-Cloud.svg' },
     { name: 'CI/CD', icon: '/img/icons/Icon-CD.svg' },
     { name: 'Heroku', icon: '/img/icons/Icon-Heroku.svg' },
     { name: 'YAML', icon: '/img/icons/Icon-YAML.svg' },
-    { name: 'Scrum', icon: '/img/icons/Icon-Scrum.svg' },
   ];
 
   constructor(private languageService: LanguageService) {}

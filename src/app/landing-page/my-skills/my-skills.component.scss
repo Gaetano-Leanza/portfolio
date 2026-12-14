@@ -39,11 +39,12 @@
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 40px 48px;
+  gap: 40px 36px;
   justify-items: center;
   width: 100%;
-  max-width: 700px;
+  max-width: 900px;
   margin: 0 auto;
+  padding-top: 8px;
 
   .skill-item {
     display: flex;
@@ -105,7 +106,7 @@ p {
     align-items: center;
   }
 
-  .content-left img {
+  .content img {
     max-width: 90%;
   }
 
@@ -132,6 +133,13 @@ p {
 
   .button {
     display: block;
+  }
+}
+
+@media (max-width: 950px) {
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px 28px;
   }
 }
 
