@@ -1,37 +1,43 @@
 <section class="my-skills">
   <h1 class="headline">{{ "mySkills" | translate }}</h1>
- 
+
+  <div class="wrapper">
     <div class="content">
-
-      <section class="my-skills">
-        <div class="wrapper">
-          <div class="skills-grid">
-            @for (skill of skills; track skill.name) {
-              <div class="skill-item">
-                <img [src]="skill.icon" [alt]="skill.name" />
-                <span>{{ skill.name }}</span>
-              </div>
-            }
+      <div class="skills-grid">
+        @for (skill of skills; track skill.name) {
+          <div class="skill-item" (click)="openModal(skill)">
+            <img [src]="skill.icon" [alt]="skill.name" />
+            <span>{{ skill.name }}</span>
           </div>
-        </div>
-
-        <div class="button">
-          <img
-            class="let-us-talk"
-            src="/img/my skills/Button Primary mob..png"
-            alt="currently-learning Set"
-          />
-        </div>
-      </section>
-
+        }
+      </div>
     </div>
-  
+  </div>
 
   <div class="button">
     <img
       class="let-us-talk"
       src="/img/my skills/Button Primary mob..png"
-      alt="currently-lerning Set"
+      alt="currently-learning Set"
     />
   </div>
+
+  @if (selectedSkill) {
+    <div class="skill-modal-backdrop" (click)="closeModal()">
+      <div class="skill-modal" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeModal()" aria-label="Close">
+          &times;
+        </button>
+        <img
+          class="modal-icon"
+          [src]="selectedSkill.icon"
+          [alt]="selectedSkill.name"
+        />
+        <h2 class="modal-title">{{ selectedSkill.name }}</h2>
+        <p class="modal-description">
+          {{ selectedSkill.description[currentLang] }}
+        </p>
+      </div>
+    </div>
+  }
 </section>
