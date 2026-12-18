@@ -75,6 +75,54 @@ export class MySkillsComponent implements OnInit {
       },
     },
     {
+      name: 'Django',
+      icon: '/img/icons/Icon-Django.svg',
+      description: {
+        de: 'Leistungsstarkes Python-Webframework für sichere und schnell entwickelte Backends.',
+        en: 'High-level Python web framework for secure and rapid backend development.',
+      },
+    },
+    {
+      name: 'Python',
+      icon: '/img/icons/Icon-Python.svg',
+      description: {
+        de: 'Vielseitige, gut lesbare Programmiersprache für Backend-Entwicklung, Automatisierung und APIs.',
+        en: 'Versatile, readable programming language for backend development, automation, and APIs.',
+      },
+    },
+    {
+      name: 'SQL',
+      icon: '/img/icons/Icon-SQL.svg',
+      description: {
+        de: 'Abfragesprache zum Erstellen, Verwalten und Auswerten relationaler Datenbanken.',
+        en: 'Query language for creating, managing, and querying relational databases.',
+      },
+    },
+    {
+      name: 'PostgreSQL',
+      icon: '/img/icons/Icon-PostgreSQL.svg',
+      description: {
+        de: 'Leistungsstarkes, objektrelationales Open-Source-Datenbanksystem.',
+        en: 'Powerful, open-source object-relational database system.',
+      },
+    },
+    {
+      name: 'Postman',
+      icon: '/img/icons/Icon-Postman.svg',
+      description: {
+        de: 'API-Plattform zum Entwickeln, Testen und Dokumentieren von REST-Schnittstellen.',
+        en: 'API platform for developing, testing, and documenting RESTful endpoints.',
+      },
+    },
+    {
+      name: 'Docker',
+      icon: '/img/icons/Icon-Docker.svg',
+      description: {
+        de: 'Container-Plattform, mit der Anwendungen isoliert und überall identisch ausgeführt werden.',
+        en: 'Container platform that packages applications to run consistently in any environment.',
+      },
+    },
+    {
       name: 'Firebase',
       icon: '/img/icons/Icon-Firebase.svg',
       description: {
@@ -90,6 +138,15 @@ export class MySkillsComponent implements OnInit {
         en: 'Distributed version control system for tracking changes and collaborating in teams.',
       },
     },
+    {
+      name: 'GitHub',
+      icon: '/img/icons/Icon-GitHub.svg',
+      description: {
+        de: 'Plattform für Git-Repositories, Code-Reviews, Issues und automatisierte Workflows.',
+        en: 'Platform for hosting Git repositories, code reviews, issue tracking, and automated workflows.',
+      },
+    },
+
     {
       name: 'Scrum',
       icon: '/img/icons/Icon-Scrum.svg',
@@ -125,22 +182,7 @@ export class MySkillsComponent implements OnInit {
     },
 
     // Backend & Datenbanken
-    {
-      name: 'Python',
-      icon: '/img/icons/Icon-Python.svg',
-      description: {
-        de: 'Vielseitige, gut lesbare Programmiersprache für Backend-Entwicklung, Automatisierung und APIs.',
-        en: 'Versatile, readable programming language for backend development, automation, and APIs.',
-      },
-    },
-    {
-      name: 'Django',
-      icon: '/img/icons/Icon-Django.svg',
-      description: {
-        de: 'Leistungsstarkes Python-Webframework für sichere und schnell entwickelte Backends.',
-        en: 'High-level Python web framework for secure and rapid backend development.',
-      },
-    },
+
     {
       name: 'DRF',
       icon: '/img/icons/Icon-DRF.svg',
@@ -149,31 +191,7 @@ export class MySkillsComponent implements OnInit {
         en: 'Django REST Framework – toolkit for building robust RESTful APIs with Django.',
       },
     },
-    {
-      name: 'Flask',
-      icon: '/img/icons/Icon-Flask.svg',
-      description: {
-        de: 'Leichtgewichtiges Python-Microframework für schlanke Webanwendungen und APIs.',
-        en: 'Lightweight Python microframework for lean web applications and APIs.',
-      },
-    },
 
-    {
-      name: 'PostgreSQL',
-      icon: '/img/icons/Icon-PostgreSQL.svg',
-      description: {
-        de: 'Leistungsstarkes, objektrelationales Open-Source-Datenbanksystem.',
-        en: 'Powerful, open-source object-relational database system.',
-      },
-    },
-    {
-      name: 'SQL',
-      icon: '/img/icons/Icon-SQL.svg',
-      description: {
-        de: 'Abfragesprache zum Erstellen, Verwalten und Auswerten relationaler Datenbanken.',
-        en: 'Query language for creating, managing, and querying relational databases.',
-      },
-    },
     {
       name: 'Redis',
       icon: '/img/icons/Icon-Redis.svg',
@@ -184,14 +202,6 @@ export class MySkillsComponent implements OnInit {
     },
 
     // DevOps, Tools & Methodik
-    {
-      name: 'Docker',
-      icon: '/img/icons/Icon-Docker.svg',
-      description: {
-        de: 'Container-Plattform, mit der Anwendungen isoliert und überall identisch ausgeführt werden.',
-        en: 'Container platform that packages applications to run consistently in any environment.',
-      },
-    },
 
     {
       name: 'Linux',

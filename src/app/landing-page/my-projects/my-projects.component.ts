@@ -34,19 +34,20 @@ export class MyProjectsComponent {
   projects = [
     {
       id: 1,
-      name: 'Pokedex',
+      name: 'El Pollo Loco',
       image: 'img/my project section/Screenshot project2.png',
-      tech: 'JavaScript, API, CSS, HTML',
-      duration: 'duration4',
+      tech: 'JavaScript, CSS, HTML',
+      duration: 'duration2',
       isGroupProject: false,
-      githubUrl: 'https://github.com/Gaetano-Leanza/Pokedex',
-      localUrl: 'projects/Pokedex/index.html',
+      githubUrl: 'https://github.com/Gaetano-Leanza/El-Pollo-Loco',
+      localUrl: 'https://www.gaetano-leanza-el-pollo-loco.de',
       texts: {
-        about: 'aboutProjectPokedex',
-        organise: 'TextPokedex',
-        experience: 'Text2Pokedex',
+        about: 'aboutProjectPollo',
+        organise: 'TextPollo',
+        experience: 'Text2Pollo',
       },
     },
+
     {
       id: 2,
       name: 'El Pollo Loco',
@@ -55,7 +56,7 @@ export class MyProjectsComponent {
       duration: 'duration2',
       isGroupProject: false,
       githubUrl: 'https://github.com/Gaetano-Leanza/El-Pollo-Loco',
-      localUrl: 'projects/El-Pollo-Loco/index.html',
+      localUrl: 'https://www.gaetano-leanza-join.de',
       texts: {
         about: 'aboutProjectPollo',
         organise: 'TextPollo',
@@ -70,26 +71,11 @@ export class MyProjectsComponent {
       duration: 'duration3',
       isGroupProject: true,
       githubUrl: 'https://github.com/Gaetano-Leanza/join',
-      localUrl: 'projects/Join/index.html',
+      localUrl: 'https://www.gaetano-leanza-videoflix.de',
       texts: {
         about: 'aboutProjectJoin',
         organise: 'TextJoin',
         experience: 'Text2Join',
-      },
-    },
-    {
-      id: 4,
-      name: 'DA Bubble',
-      image: 'img/my project section/Screenshot project1.png',
-      tech: 'Angular, TypeScript, Firebase',
-      duration: 'duration1',
-      isGroupProject: true,
-      githubUrl: 'https://github.com/Gaetano-Leanza/',
-      localUrl: 'projects/DA-Bubble/index.html',
-      texts: {
-        about: 'aboutProjectBubble',
-        organise: 'Text',
-        experience: 'Text2',
       },
     },
   ];
