@@ -1,185 +1,103 @@
-<section class="my-skills">
-  <h1 class="headline">{{ "myProjects" | translate }}</h1>
+<section class="my-projects">
+  <h2 class="headline">{{ "myProjects" | translate }}</h2>
 
-  <div class="content-top">
-    <div
-      class="headline-one"
-      (click)="selectProject(1)"
-      [ngClass]="{ 'active-project': selectedProject === 1 }"
-    >
-      <p class="projectName">1. El Pollo Loco</p>
-      <p class="projectNumber">1.</p>
-    </div>
-
-    <div
-      class="headline-two"
-      (click)="selectProject(2)"
-      [ngClass]="{ 'active-project': selectedProject === 2 }"
-    >
-      <p class="projectName">2. Join</p>
-      <p class="projectNumber">2.</p>
-    </div>
-
-    <div
-      class="headline-middle-right"
-      (click)="selectProject(3)"
-      [ngClass]="{ 'active-project': selectedProject === 3 }"
-    >
-      <p class="projectName">3. Videoflix</p>
-      <p class="projectNumber">3.</p>
-    </div>
+  <div class="project-tabs" role="tablist">
+    @for (project of projects; track project.id; let i = $index) {
+      <button
+        type="button"
+        class="project-tab"
+        role="tab"
+        [attr.aria-selected]="selectedProject === project.id"
+        [class.active-project]="selectedProject === project.id"
+        (click)="selectProject(project.id)"
+      >
+        <span class="project-name">{{ i + 1 }}. {{ project.name }}</span>
+        <span class="project-number">{{ i + 1 }}.</span>
+      </button>
+    }
   </div>
 
-  <div class="content-top-mobile">
-    <div
-      class="headline-one"
-      (click)="selectProject(1)"
-      [ngClass]="{ 'active-project': selectedProject === 1 }"
-    >
-      <p class="projectName">1. El Pollo Loco</p>
-      <p class="projectNumber">1.</p>
-    </div>
-
-    <div
-      class="headline-two"
-      (click)="selectProject(2)"
-      [ngClass]="{ 'active-project': selectedProject === 2 }"
-    >
-      <p class="projectName">2. Join</p>
-      <p class="projectNumber">2.</p>
-    </div>
-
-    <div
-      class="headline-middle-right"
-      (click)="selectProject(3)"
-      [ngClass]="{ 'active-project': selectedProject === 3 }"
-    >
-      <p class="projectName">3. Videoflix</p>
-      <p class="projectNumber">3.</p>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="content2">
-      <div class="content-left">
-        <div class="content-left-top">
-          <div class="content-left-text-wrapper">
+  <div class="project-wrapper">
+    <div class="project-content">
+      <div class="project-details">
+        <div class="detail-block">
+          <div class="detail-header">
             <img
               src="img/my project section/Ellipse 8.png"
-              alt="ellipse-image"
+              alt=""
               class="ellipse-image"
             />
-            <div class="content-left-text">
-              <span class="large-text">{{ "aboutProject" | translate }}</span>
-            </div>
+            <h3>{{ "aboutProject" | translate }}</h3>
           </div>
-
-          <div class="content-left-text2">
-            {{ selected.texts.about | translate }}
-          </div>
+          <p class="detail-text">{{ selected.texts.about | translate }}</p>
         </div>
 
-        <div class="content-left-middle">
-          <div class="content-left-text-wrapper">
+        <div class="detail-block">
+          <div class="detail-header">
             <img
               src="img/my project section/Ellipse 8.png"
-              alt="ellipse-image"
+              alt=""
               class="ellipse-image"
             />
-            <div class="content-left-text">
-              {{ "organise" | translate }}
-            </div>
+            <h3>{{ "organise" | translate }}</h3>
           </div>
-
-          <div class="content-left-text2">
-            {{ selected.texts.organise | translate }}
-          </div>
+          <p class="detail-text">{{ selected.texts.organise | translate }}</p>
         </div>
 
-        <!-- Nur anzeigen, wenn Gruppenprojekt -->
-        <div *ngIf="selected.isGroupProject">
-          <div class="content-left-bottom">
-            <div class="content-left-text-wrapper">
+        @if (selected.isGroupProject) {
+          <div class="detail-block">
+            <div class="detail-header">
               <img
                 src="img/my project section/Ellipse 8.png"
-                alt="ellipse-image"
+                alt=""
                 class="ellipse-image"
               />
-              <div class="content-left-text">
-                {{ "experience" | translate }}
-              </div>
+              <h3>{{ "experience" | translate }}</h3>
             </div>
-
-            <div class="content-left-text2">
+            <p class="detail-text">
               {{ selected.texts.experience | translate }}
-            </div>
+            </p>
           </div>
-        </div>
-
-        <div class="content-right-bottom-mobile">
-          <img
-            [src]="button1Src"
-            alt="button"
-            class="button"
-            (mouseenter)="button1Enter()"
-            (mouseleave)="button1Leave()"
-            (click)="openLocalProject()"
-          />
-
-          <img
-            [src]="button2Src"
-            alt="button"
-            class="button"
-            (mouseenter)="button2Enter()"
-            (mouseleave)="button2Leave()"
-            (click)="openGithub()"
-          />
-        </div>
+        }
       </div>
 
-      <div class="content-right">
-        <div class="content-right-top">
-          <div class="technologies">Technologies</div>
-          <div>
-            <img
-              src="img/my project section/Technologies.png"
-              alt="image technologies"
-            />
-          </div>
+      <div class="project-preview">
+        <div class="technologies-header">
+          <span>Technologies</span>
+          <img src="img/my project section/Technologies.png" alt="" />
         </div>
 
-        <div class="headline-right-top-mobile">{{ selected.name }}</div>
+        <h3 class="mobile-project-title">{{ selected.name }}</h3>
 
-        <div class="small-text-right">
-          Technologies: {{ selected.tech }} <br /><br />
+        <p class="project-meta">
+          Technologies: {{ selected.tech }}<br /><br />
           {{ selected.duration | translate }}
-        </div>
+        </p>
 
         <img
           class="project-image"
           [src]="selected.image"
-          alt="Screenshot project"
+          [alt]="'Screenshot of ' + selected.name"
         />
+      </div>
 
-        <div class="content-right-bottom">
-          <img
-            [src]="button1Src"
-            alt="button"
-            class="button"
-            (mouseenter)="button1Enter()"
-            (mouseleave)="button1Leave()"
-            (click)="openLocalProject()"
-          />
-
-          <img
-            [src]="button2Src"
-            alt="button"
-            class="button"
-            (mouseenter)="button2Enter()"
-            (mouseleave)="button2Leave()"
-            (click)="openGithub()"
-          />
-        </div>
+      <div class="project-actions">
+        <a
+          class="btn btn-primary"
+          [href]="selected.localUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Live Test
+        </a>
+        <a
+          class="btn btn-secondary"
+          [href]="selected.githubUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
       </div>
     </div>
   </div>
