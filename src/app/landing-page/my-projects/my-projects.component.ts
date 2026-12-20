@@ -1,37 +1,33 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '../../../app/translate.pipe';
+
+interface Project {
+  id: number;
+  name: string;
+  image: string;
+  tech: string;
+  duration: string;
+  isGroupProject: boolean;
+  githubUrl: string;
+  localUrl: string;
+  texts: {
+    about: string;
+    organise: string;
+    experience?: string;
+  };
+}
 
 @Component({
   selector: 'app-my-projects',
   standalone: true,
-  imports: [CommonModule, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './my-projects.component.html',
   styleUrls: ['./my-projects.component.scss'],
 })
 export class MyProjectsComponent {
-  button1Src = 'img/my project section/Button Primary Web.png';
-  button2Src = 'img/my project section/Button Secondary Web.png';
-
-  button1Enter() {
-    this.button1Src = 'img/my project section/Button Primary Web White.png';
-  }
-
-  button1Leave() {
-    this.button1Src = 'img/my project section/Button Primary Web.png';
-  }
-
-  button2Enter() {
-    this.button2Src = 'img/my project section/Button Secondary Web Hover.png';
-  }
-
-  button2Leave() {
-    this.button2Src = 'img/my project section/Button Secondary Web.png';
-  }
-
   selectedProject = 1;
 
-  projects = [
+  projects: Project[] = [
     {
       id: 1,
       name: 'El Pollo Loco',
@@ -44,18 +40,16 @@ export class MyProjectsComponent {
       texts: {
         about: 'aboutProjectPollo',
         organise: 'TextPollo',
-        experience: 'Text2Pollo',
       },
     },
-
     {
       id: 2,
       name: 'Join',
       image: 'img/my project section/Join.jpeg',
-      tech: 'JavaScript, CSS, HTML',
+      tech: 'Angular, TypeScript, SCSS, Firebase',
       duration: 'duration2',
-      isGroupProject: false,
-      githubUrl: 'https://github.com/Gaetano-Leanza/El-Pollo-Loco',
+      isGroupProject: true,
+      githubUrl: 'https://github.com/Gaetano-Leanza/Join',
       localUrl: 'https://www.gaetano-leanza-join.de',
       texts: {
         about: 'aboutProjectJoin',
@@ -67,40 +61,26 @@ export class MyProjectsComponent {
       id: 3,
       name: 'Videoflix',
       image: 'img/my project section/videoflix.jpeg',
-      tech: 'Angular, TypeScript, Firebase',
+      tech: 'Django, Python, PostgreSQL, Redis, Docker',
       duration: 'duration3',
-      isGroupProject: true,
+      isGroupProject: false,
       githubUrl: 'https://github.com/Gaetano-Leanza/videoflix',
       localUrl: 'https://www.gaetano-leanza-videoflix.de',
       texts: {
         about: 'aboutProjectVideoflix',
         organise: 'TextVideoflix',
-        experience: 'Text2Videoflix',
       },
     },
   ];
 
-  openGithub() {
-    const url = this.selected.githubUrl;
-    if (url) {
-      window.open(url, '_blank');
-    }
-  }
-
-  openLocalProject() {
-    const url = this.selected.localUrl;
-    if (url) {
-      window.open(url, '_blank');
-    } else {
-      alert('Lokales Projekt nicht gefunden.');
-    }
-  }
-
-  selectProject(id: number) {
+  selectProject(id: number): void {
     this.selectedProject = id;
   }
 
-  get selected() {
-    return this.projects.find((p) => p.id === this.selectedProject)!;
+  get selected(): Project {
+    return (
+      this.projects.find((p) => p.id === this.selectedProject) ??
+      this.projects[0]
+    );
   }
 }

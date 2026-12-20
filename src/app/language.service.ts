@@ -136,10 +136,6 @@ export class LanguageService {
       de: 'Meine Erfahrung in der Gruppenarbeit',
       en: 'My group work experience',
     },
-    aboutProjectBubble: {
-      de: 'Diese App ist ein Slack-Klon. Sie revolutioniert die Teamkommunikation und -zusammenarbeit durch ihre intuitive Benutzeroberfläche, Echtzeitnachrichten und eine leistungsstarke Kanalorganisation.',
-      en: ' This App is a Slack Clone App. It revolutionizes team communication and colloabaration with its intuitive interface, real-time messaging, and robust channel organnization.',
-    },
     Text: {
       de: 'Ich halte meinen Code sauber und wartbar, indem ich Best Practices befolge – dazu gehören klare Benennungen von Dateien, Variablen und Klassen. Ich zerlege Projekte in wiederverwendbare Module und Komponenten, um Skalierbarkeit zu gewährleisten.',
       en: 'I keep my code clean and maintainable by following best practices like clear naming for files, variables, and classes. I break down projects into reusable modules and components to ensure scalability.',
@@ -168,13 +164,13 @@ export class LanguageService {
       de: 'Mein Schwerpunkt lag auf der Umsetzung des Login-Formulars sowie der Funktion zur Erstellung von Tasks. Dabei profitierte ich sowohl von der Zusammenarbeit im Team als auch vom praktischen Einsatz moderner Webtechnologien.',
       en: 'My focus was on implementing the login form as well as the task creation functionality. Through this, I benefited both from team collaboration and from the practical use of modern web technologies.',
     },
-    aboutProjectPokedex: {
-      de: 'Das Pokédex ist ein digitales Lexikon, das Informationen über verschiedene Pokémon enthält – wie Name, Typ, Fähigkeiten und Entwicklungsstufen. Dabei wurde die Pokémon API (PokéAPI) genutzt, um die Daten dynamisch abzurufen und in der Anwendung darzustellen.',
-      en: 'The Pokédex is a digital encyclopedia that contains information about various Pokémon – such as name, type, abilities, and evolution stages. The Pokémon API (PokéAPI) was used to dynamically fetch and display this data within the application.',
+    aboutProjectVideoflix: {
+      de: 'Videoflix ist eine Full-Stack-Video-Streaming-Plattform im Stil von Netflix. Nutzer können sich registrieren, anmelden und Videos in verschiedenen Qualitätsstufen flüssig streamen. Das Backend verarbeitet und konvertiert Videos automatisiert im Hintergrund.',
+      en: 'Videoflix is a full-stack video streaming platform inspired by Netflix. Users can register, log in, and stream videos smoothly in multiple resolutions. The backend handles automated video processing and conversion in the background.',
     },
-    TextPokedex: {
-      de: 'Bei meinem Projekt stand die Umsetzung mit einer API im Mittelpunkt. Die Logik habe ich mit JavaScript realisiert, während HTML die Struktur vorgab und CSS für das Layout sorgte. Durch diese klare Trennung konnte ich den Arbeitsprozess effizient organisieren und die Funktionalität der API gezielt einbinden.',
-      en: 'In my project, the main focus was on implementing an API. I developed the logic with JavaScript, while HTML provided the structure and CSS defined the layout. This clear separation allowed me to organize the workflow efficiently and integrate the API’s functionality in a targeted way.',
+    TextVideoflix: {
+      de: 'Ich habe das Projekt modular als Full-Stack-Anwendung aufgebaut und Frontend sowie Backend sauber über eine REST-API getrennt. Das Backend habe ich mit Django, PostgreSQL, Redis und Docker umgesetzt, um Videokonvertierung und Caching zuverlässig abzubilden, und anschließend auf einem eigenen VPS-Server deployed.',
+      en: 'I structured the project as a modular full-stack application with a clean separation between frontend and backend via a REST API. The backend is built with Django, PostgreSQL, Redis, and Docker to handle video transcoding and caching reliably, and was deployed to a dedicated VPS.',
     },
     legal: {
       de: 'Angaben gemäß § 5 TMG:',

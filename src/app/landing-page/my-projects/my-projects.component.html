@@ -55,7 +55,7 @@
               <h3>{{ "experience" | translate }}</h3>
             </div>
             <p class="detail-text">
-              {{ selected.texts.experience | translate }}
+              {{ selected.texts.experience ?? "" | translate }}
             </p>
           </div>
         }
