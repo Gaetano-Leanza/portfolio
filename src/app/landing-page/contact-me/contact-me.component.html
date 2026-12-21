@@ -24,23 +24,13 @@
               <p>E-mail:</p>
             </div>
             <div class="e-mail2">
-              <a href="mailto:gaetano1981@live.de" class="no-link-style">
-                gaetano1981&#64;live.de
+              <a href="mailto:info@gaetano-leanza.de" class="no-link-style">
+                info&#64;gaetano-leanza.de
               </a>
-            </div>
-          </div>
-
-          <div class="telefon-wrapper">
-            <div class="telefon">
-              <p></p>
-            </div>
-            <div class="telefon2">
-              <a href="tel:+491234567890" class="no-link-style"> </a>
             </div>
           </div>
         </div>
 
-        <br />
         <div
           class="right-bottom"
           (mouseenter)="PhoneEnter()"
@@ -52,7 +42,9 @@
 
           <div class="phone-wrapper">
             <div class="number">
-              <p>Tel: 0176 384 849 37</p>
+              <a href="tel:+4916095793167" class="no-link-style">
+                Tel: 0160 957 931 67
+              </a>
             </div>
           </div>
         </div>
@@ -63,9 +55,12 @@
           [src]="ArrowSrc"
           alt="Arrow-up"
           class="arrow-bottom-image"
+          role="button"
+          tabindex="0"
           (mouseenter)="arrowEnter()"
           (mouseleave)="arrowLeave()"
           (click)="scrollToTop()"
+          (keydown.enter)="scrollToTop()"
         />
       </div>
     </div>
@@ -77,13 +72,9 @@
     <div class="input-top">
       <!-- Name -->
       <div class="input-top-1">
-        <div class="headline1" [ngClass]="{ error: nameHasError }">
-          {{
-            nameHasError
-              ? languageService.translate("nameRequired")
-              : ("Name" | translate)
-          }}
-        </div>
+        <label for="name" class="headline1" [class.error]="nameHasError">
+          {{ (nameHasError ? "nameRequired" : "Name") | translate }}
+        </label>
         <input
           [(ngModel)]="contactData.name"
           (ngModelChange)="updateSendButtonState()"
@@ -91,20 +82,17 @@
           id="name"
           name="name"
           class="custom-input-top"
-          [ngClass]="{ error: nameHasError }"
+          [class.error]="nameHasError"
           (blur)="validateName()"
+          required
         />
       </div>
 
       <!-- Email -->
       <div class="input-top-2">
-        <div class="headline1" [ngClass]="{ error: emailHasError }">
-          {{
-            emailHasError
-              ? languageService.translate("emailRequired")
-              : ("Email" | translate)
-          }}
-        </div>
+        <label for="email" class="headline1" [class.error]="emailHasError">
+          {{ (emailHasError ? "emailRequired" : "Email") | translate }}
+        </label>
         <input
           [(ngModel)]="contactData.email"
           (ngModelChange)="updateSendButtonState()"
@@ -112,7 +100,7 @@
           id="email"
           name="email"
           class="custom-input-top"
-          [ngClass]="{ error: emailHasError }"
+          [class.error]="emailHasError"
           (blur)="validateEmail()"
           required
           pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
@@ -123,13 +111,9 @@
     <!-- Message -->
     <div class="input-middle">
       <div class="headline2">
-        <div class="headline1" [ngClass]="{ error: messageHasError }">
-          {{
-            messageHasError
-              ? languageService.translate("messageRequired")
-              : ("Message" | translate)
-          }}
-        </div>
+        <label for="message" class="headline1" [class.error]="messageHasError">
+          {{ (messageHasError ? "messageRequired" : "Message") | translate }}
+        </label>
       </div>
       <div>
         <textarea
@@ -138,47 +122,50 @@
           id="message"
           name="message"
           class="custom-input-bottom"
-          [ngClass]="{ error: messageHasError }"
+          [class.error]="messageHasError"
           (blur)="validateMessage()"
           required
         ></textarea>
       </div>
     </div>
 
-   
-
     <div class="bottom-wrapper">
       <div class="input-bottom">
         <div
           class="input-button"
+          role="checkbox"
+          tabindex="0"
           (mouseenter)="InputButtonEnter()"
           (mouseleave)="InputButtonLeave()"
           (click)="toggleCheckbox()"
+          (keydown.enter)="toggleCheckbox()"
+          (keydown.space)="toggleCheckbox(); $event.preventDefault()"
         >
           <img
             [src]="InputButtonSrc"
-            alt="input-button"
+            alt="Privacy policy checkbox"
             class="input-button-image"
           />
         </div>
 
-        <ng-container *ngIf="languageService.currentLanguage$ | async">
+        @if (languageService.currentLanguage$ | async) {
           <div
             class="privacy-policy"
             [innerHTML]="'privacyNotice' | translate"
             (click)="onPrivacyClick($event)"
           ></div>
-        </ng-container>
+        }
       </div>
 
       <div class="button">
         <button
           type="submit"
           class="send-button"
+          aria-label="Send"
           (mouseenter)="SendButtonEnter()"
           (mouseleave)="SendButtonLeave()"
         >
-          <img [src]="SendButtonSrc" alt="E-Mail" class="send-button-image" />
+          <img [src]="SendButtonSrc" alt="Send" class="send-button-image" />
         </button>
       </div>
     </div>
@@ -190,21 +177,29 @@
     [src]="ArrowSrc"
     alt="Arrow-up"
     class="arrow-bottom-image-mobile"
+    role="button"
+    tabindex="0"
     (mouseenter)="arrowEnter()"
     (mouseleave)="arrowLeave()"
     (click)="scrollToTop()"
+    (keydown.enter)="scrollToTop()"
   />
 </div>
-<div class="modal" *ngIf="showErrorModal">
-  <div class="modal-content">
-    <p [innerHTML]="errorMessage"></p>
-    <button (click)="closeModal()">OK</button>
-  </div>
-</div>
 
-<div class="modal" *ngIf="showSuccessModal">
-  <div class="modal-content">
-    <p>E-Mail erfolgreich versendet.</p>
-    <button (click)="closeModal()">OK</button>
+@if (showErrorModal) {
+  <div class="modal">
+    <div class="modal-content">
+      <p [innerHTML]="errorMessage"></p>
+      <button type="button" (click)="closeModal()">OK</button>
+    </div>
   </div>
-</div>
+}
+
+@if (showSuccessModal) {
+  <div class="modal">
+    <div class="modal-content">
+      <p>{{ "emailSentSuccess" | translate }}</p>
+      <button type="button" (click)="closeModal()">OK</button>
+    </div>
+  </div>
+}
