@@ -90,7 +90,7 @@
     "details preview"
     "details actions";
   column-gap: 60px;
-  row-gap: 30px;
+  row-gap: 0;
 }
 
 /* --- Linke Spalte (Texte) --- */
@@ -132,7 +132,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  height: 100%;
+  gap: 0;
 }
 
 .technologies-header {
@@ -154,6 +155,7 @@
   height: auto;
   border-radius: 12px;
   object-fit: cover;
+  margin: auto 0;
 }
 
 /* --- Buttons --- */
@@ -226,8 +228,13 @@
       "preview"
       "details"
       "actions";
+    row-gap: 30px;
     padding: 40px 24px;
     min-height: auto;
+  }
+
+  .project-preview {
+    gap: 24px;
   }
 
   .technologies-header {
@@ -252,6 +259,7 @@
 
   .project-image {
     max-width: 400px;
+    margin: 0;
   }
 
   .project-details {

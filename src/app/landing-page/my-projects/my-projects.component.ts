@@ -42,7 +42,7 @@ export class MyProjectsComponent {
       techIcons: [
         { name: 'HTML', src: 'img/icons/Icon-HTML.svg' },
         { name: 'CSS', src: 'img/icons/Icon-CSS.svg' },
-        { name: 'JavaScript', src: 'img/icons/Icon-Javasript.svg' },
+        { name: 'JavaScript', src: 'img/icons/Icon-Javascript.svg' },
       ],
       duration: 'duration2',
       isGroupProject: false,
@@ -60,7 +60,7 @@ export class MyProjectsComponent {
       tech: 'Angular, TypeScript, SCSS, Firebase',
       techIcons: [
         { name: 'Angular', src: 'img/icons/Icon-Angular.svg' },
-        { name: 'TypeScript', src: 'img/icons/Icon-TypeScript.svg' },
+        { name: 'TypeScript', src: 'img/icons/Icon-Typescript.svg' },
         { name: 'SCSS', src: 'img/icons/Icon-SCSS.svg' },
         { name: 'Firebase', src: 'img/icons/Icon-Firebase.svg' },
       ],

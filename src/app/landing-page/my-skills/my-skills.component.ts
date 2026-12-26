@@ -43,7 +43,7 @@ export class MySkillsComponent implements OnInit {
     },
     {
       name: 'JavaScript',
-      icon: '/img/icons/Icon-Javasript.svg',
+      icon: '/img/icons/Icon-Javascript.svg',
       description: {
         de: 'Programmiersprache des Webs für interaktive Benutzeroberflächen und dynamische Logik.',
         en: 'The programming language of the web for interactive UIs and dynamic logic.',
@@ -131,6 +131,14 @@ export class MySkillsComponent implements OnInit {
       },
     },
     {
+      name: 'PHP',
+      icon: '/img/icons/Icon-PHP.svg',
+      description: {
+        de: 'Serverseitige Skriptsprache für dynamische Webanwendungen, APIs und Backend-Logik.',
+        en: 'Server-side scripting language for dynamic web applications, APIs, and backend logic.',
+      },
+    },
+    {
       name: 'Git',
       icon: '/img/icons/Icon-GIT.svg',
       description: {
@@ -138,6 +146,7 @@ export class MySkillsComponent implements OnInit {
         en: 'Distributed version control system for tracking changes and collaborating in teams.',
       },
     },
+
     {
       name: 'GitHub',
       icon: '/img/icons/Icon-GitHub.svg',
