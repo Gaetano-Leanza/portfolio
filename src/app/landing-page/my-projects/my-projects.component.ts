@@ -1,11 +1,17 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '../../../app/translate.pipe';
 
+interface TechIcon {
+  name: string;
+  src: string;
+}
+
 interface Project {
   id: number;
   name: string;
   image: string;
   tech: string;
+  techIcons: TechIcon[];
   duration: string;
   isGroupProject: boolean;
   githubUrl: string;
@@ -32,7 +38,12 @@ export class MyProjectsComponent {
       id: 1,
       name: 'El Pollo Loco',
       image: 'img/my project section/El_Pollo_Locco.jpeg',
-      tech: 'JavaScript, CSS, HTML',
+      tech: 'HTML, CSS, JavaScript',
+      techIcons: [
+        { name: 'HTML', src: 'img/icons/Icon-HTML.svg' },
+        { name: 'CSS', src: 'img/icons/Icon-CSS.svg' },
+        { name: 'JavaScript', src: 'img/icons/Icon-Javasript.svg' },
+      ],
       duration: 'duration2',
       isGroupProject: false,
       githubUrl: 'https://github.com/Gaetano-Leanza/El-Pollo-Loco',
@@ -47,6 +58,12 @@ export class MyProjectsComponent {
       name: 'Join',
       image: 'img/my project section/Join.jpeg',
       tech: 'Angular, TypeScript, SCSS, Firebase',
+      techIcons: [
+        { name: 'Angular', src: 'img/icons/Icon-Angular.svg' },
+        { name: 'TypeScript', src: 'img/icons/Icon-TypeScript.svg' },
+        { name: 'SCSS', src: 'img/icons/Icon-SCSS.svg' },
+        { name: 'Firebase', src: 'img/icons/Icon-Firebase.svg' },
+      ],
       duration: 'duration2',
       isGroupProject: true,
       githubUrl: 'https://github.com/Gaetano-Leanza/Join',
@@ -61,7 +78,14 @@ export class MyProjectsComponent {
       id: 3,
       name: 'Videoflix',
       image: 'img/my project section/videoflix.jpeg',
-      tech: 'Django, Python, PostgreSQL, Redis, Docker',
+      tech: 'Django, Python, PostgreSQL, Docker, DRF',
+      techIcons: [
+        { name: 'Django', src: 'img/icons/Icon-Django.svg' },
+        { name: 'Python', src: 'img/icons/Icon-Python.svg' },
+        { name: 'PostgreSQL', src: 'img/icons/Icon-PostgreSQL.svg' },
+        { name: 'Docker', src: 'img/icons/Icon-Docker.svg' },
+        { name: 'DRF', src: 'img/icons/Icon-DRF.svg' },
+      ],
       duration: 'duration3',
       isGroupProject: false,
       githubUrl: 'https://github.com/Gaetano-Leanza/videoflix',

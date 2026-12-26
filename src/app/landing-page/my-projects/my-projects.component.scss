@@ -57,6 +57,20 @@
   display: none;
 }
 
+.tech-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  img {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
 /* --- Hauptbereich --- */
 .project-wrapper {
   width: 100%;

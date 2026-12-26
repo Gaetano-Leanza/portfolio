@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../translate.pipe';
 
@@ -9,18 +9,12 @@ import { TranslatePipe } from '../../translate.pipe';
   templateUrl: './legal-notice.component.html',
   styleUrl: './legal-notice.component.scss',
 })
-export class LegalNoticeComponent implements OnInit, OnDestroy {
+export class LegalNoticeComponent implements OnInit {
   @Output() backClicked = new EventEmitter<void>();
 
   ngOnInit(): void {
     if (typeof document !== 'undefined') {
-      document.body.style.paddingTop = '0';
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (typeof document !== 'undefined') {
-      document.body.style.paddingTop = '120px';
+      document.body.style.paddingTop = '';
     }
   }
 

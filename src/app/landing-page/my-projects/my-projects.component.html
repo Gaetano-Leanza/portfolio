@@ -62,10 +62,21 @@
       </div>
 
       <div class="project-preview">
-        <div class="technologies-header">
-          <span>Technologies</span>
-          <img src="img/my project section/Technologies.png" alt="" />
+       <div class="technologies-header">
+          <span>{{ "technologies" | translate }}</span>
+          <div class="tech-icons">
+            @for (icon of selected.techIcons; track icon.name) {
+              <img [src]="icon.src" [alt]="icon.name" [title]="icon.name" />
+            }
+          </div>
         </div>
+
+        <h3 class="mobile-project-title">{{ selected.name }}</h3>
+
+        <p class="project-meta">
+          {{ "technologies" | translate }}: {{ selected.tech }}<br /><br />
+          {{ selected.duration | translate }}
+        </p>
 
         <h3 class="mobile-project-title">{{ selected.name }}</h3>
 

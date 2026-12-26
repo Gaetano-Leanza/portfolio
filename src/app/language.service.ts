@@ -296,6 +296,10 @@ export class LanguageService {
       de: 'Beim Senden ist ein Fehler aufgetreten.',
       en: 'An error occurred while sending.',
     },
+    technologies: {
+      de: 'Technologien',
+      en: 'Technologies',
+    },
   };
 
   constructor() {
